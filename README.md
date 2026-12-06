@@ -1,122 +1,56 @@
 # Invento — Warehouse Tracker
 
-Aplikasi pelacak gudang (inventory management) berbasis **Next.js 16 (App Router)** + **Supabase**. Kelola produk, catat barang masuk & keluar, pantau stok menipis, dan lihat ringkasan di dashboard — dengan UI modern dan skeleton loader di setiap halaman.
+**Know what is in stock, where it is stored, and what moved.**
 
-UI mengikuti design system **Invento "Tidal"** dari Google Stitch: latar Canvas Mist, satu aksen **Tidal Blue (#3B6FB0)**, tipografi **Geist** + **Geist Mono** (untuk seluruh angka/kode/qty), sidebar terang, border 1px halus, dan badge status bertint.
+Invento is a warehouse inventory app built with Next.js and Supabase. Manage products, categories, storage locations, and stock movements from a responsive dashboard with an Indonesian interface.
 
-## 🖼️ Preview
+![Invento dashboard with inventory totals and low-stock alerts](docs/screenshots/02-dashboard.png)
 
-> Screenshot di bawah diambil dari aplikasi yang **benar-benar berjalan** secara lokal (Next.js + Supabase lokal, dengan data demo).
+*Existing repository screenshot using demo inventory.*
 
-### Dashboard
-![Dashboard](docs/screenshots/02-dashboard.png)
+## Features
 
-### Produk
-![Produk](docs/screenshots/03-products.png)
+- Product management with SKU, barcode, unit, price, and minimum stock.
+- Inbound and outbound movements with a transaction history.
+- Barcode selection through a camera, scanner input, or manual entry.
+- Product categories and storage locations.
+- Inventory value, total units, and low-stock alerts.
+- Email/password accounts with Supabase Auth and per-user database policies.
 
-### Stok Masuk & Keluar
-![Stok Masuk & Keluar](docs/screenshots/05-movements.png)
+<details>
+<summary>More screenshots</summary>
 
-### Scan Barcode (Barang Masuk / Keluar)
-> Pilih produk dengan **scan barcode** — kamera, scanner gun, atau ketik manual. Kode dibaca lalu dicocokkan ke produk dan terpilih otomatis. Screenshot di bawah menunjukkan kamera benar-benar membaca barcode (diuji headless dengan kamera-palsu).
+![Product list](docs/screenshots/03-products.png)
+![Stock movements](docs/screenshots/05-movements.png)
 
-![Scan Barcode — kamera membaca barcode](docs/screenshots/11-camera-decoded.png)
+</details>
 
-<table>
-  <tr>
-    <td width="50%"><b>Login</b><br/><img src="docs/screenshots/01-login.png" alt="Login" /></td>
-    <td width="50%"><b>Tambah Produk</b><br/><img src="docs/screenshots/04-product-form.png" alt="Form Produk" /></td>
-  </tr>
-  <tr>
-    <td width="50%"><b>Kategori</b><br/><img src="docs/screenshots/06-categories.png" alt="Kategori" /></td>
-    <td width="50%"><b>Lokasi</b><br/><img src="docs/screenshots/07-locations.png" alt="Lokasi" /></td>
-  </tr>
-</table>
+## Get started
 
-## ✨ Fitur
-
-- 🔐 **Autentikasi** — daftar / masuk dengan email & password (Supabase Auth)
-- 📦 **Manajemen Produk** — CRUD produk lengkap (SKU, harga, satuan, stok minimum) + pencarian & filter kategori
-- 🔄 **Stok Masuk & Keluar** — catat pergerakan stok; stok produk terupdate otomatis (lewat trigger DB) dengan riwayat transaksi
-- 📷 **Scan Barcode** — pilih produk saat barang masuk/keluar lewat scan barcode: kamera (HP/webcam), scanner gun (USB/Bluetooth), atau ketik manual. Dicocokkan ke kolom `barcode` produk (fallback ke SKU)
-- 🏷️ **Kategori & Lokasi** — kelompokkan produk dan lacak posisi penyimpanannya
-- 📊 **Dashboard** — total produk, total unit, nilai inventori, dan low-stock alert
-- 💀 **Skeleton Loaders** — loading state di setiap rute (`loading.tsx`)
-- 🛡️ **Aman** — Row Level Security (RLS) per pengguna di semua tabel
-
-## 🚀 Setup
-
-> App ini terhubung langsung ke **Supabase Cloud** — **tidak butuh Docker / Supabase lokal**. Cukup project cloud + `.env.local`.
-
-### 1. Buat project Supabase (cloud)
-Buat project gratis di [supabase.com/dashboard](https://supabase.com/dashboard).
-
-### 2. Jalankan skema database
-Buka **SQL Editor** di dashboard Supabase, lalu jalankan isi file migrasi secara berurutan:
-
-```
-supabase/migrations/0001_init.sql
-supabase/migrations/0002_products_barcode.sql
-```
-
-`0001` membuat tabel `profiles`, `categories`, `locations`, `products`, `stock_movements`, beserta RLS, trigger auto-update stok, dan auto-create profil saat signup. `0002` menambahkan kolom `barcode` pada produk untuk fitur scan.
-
-### 3. Konfigurasi environment
-Salin `.env.example` menjadi `.env.local` dan isi dari **Project Settings → API**:
+Use Node.js compatible with the pinned Next.js 16 release, npm, and a Supabase project.
 
 ```bash
-NEXT_PUBLIC_SUPABASE_URL=https://xxxx.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJhbGci...
+git clone https://github.com/joshuasetiawann/Invento-Warehouse-Tracker-Application.git
+cd Invento-Warehouse-Tracker-Application
+npm ci
 ```
 
-### 4. Jalankan
-```bash
-npm install
-npm run dev
-```
+1. Run [0001_init.sql](supabase/migrations/0001_init.sql), then [0002_products_barcode.sql](supabase/migrations/0002_products_barcode.sql), in your Supabase SQL editor.
+2. Copy [.env.example](.env.example) to `.env.local` and fill `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+3. Run `npm run dev` and open **http://localhost:3000**.
+4. Register an account, add categories and locations, then create products and record movements.
 
-Buka [http://localhost:3000](http://localhost:3000), daftar akun, dan mulai kelola gudang Anda.
+Without Supabase configuration, the app displays a setup notice. Camera scanning requires browser permission and a suitable secure origin, such as localhost or HTTPS.
 
-> 💡 Jika `.env.local` belum diisi, aplikasi akan menampilkan panduan setup alih-alih crash.
+## Development
 
-### 5. (Opsional) Isi data demo
-Untuk mengisi produk, kategori, lokasi, dan riwayat stok contoh sekaligus membuat user demo:
+| Command | Purpose |
+| --- | --- |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | ESLint checks |
 
-```bash
-SUPABASE_URL=<url> SERVICE_ROLE_KEY=<service_role_key> node scripts/seed.mjs
-```
+The stack is Next.js App Router, React, TypeScript, Tailwind CSS, Supabase, and ZXing. Routes are in `src/app/`, feature components in `src/components/`, mutations in `src/lib/actions/`, and database setup in `supabase/migrations/`.
 
-Login demo: **demo@invento.app** / **demo123456**.
-
-## 🧱 Tech Stack
-
-| | |
-|---|---|
-| Framework | Next.js 16 (App Router, Server Actions) |
-| Bahasa | TypeScript |
-| Styling | Tailwind CSS v4 |
-| Ikon | lucide-react |
-| Backend | Supabase (Postgres, Auth, RLS) |
-
-## 📁 Struktur
-
-```
-src/
-├─ app/
-│  ├─ (auth)/            # login & register
-│  └─ (app)/             # dashboard, products, movements, categories, locations, settings
-│     └─ */loading.tsx   # skeleton loaders per rute
-├─ components/
-│  ├─ ui/                # design system (button, card, dialog, skeleton, toast, …)
-│  ├─ layout/            # sidebar, topbar, app shell
-│  └─ <feature>/         # komponen per fitur
-├─ lib/
-│  ├─ supabase/          # client / server / middleware
-│  ├─ actions/           # Server Actions (CRUD)
-│  └─ data.ts            # query functions
-└─ types/database.ts     # tipe data
-supabase/migrations/     # skema SQL
-```
-
-## 📜 Lisensi
-MIT
+The optional seed script creates sample inventory and a demo account; use it only in a development database. See the [Indonesian setup guide](README.id.md) for seed details and additional screenshots. Its original MIT notice is retained there; no standalone license file is included in this snapshot.
