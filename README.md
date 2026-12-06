@@ -1,6 +1,17 @@
-# Invento — Warehouse Tracker
+<div align="center">
+
+# 📦 Invento — Warehouse Tracker
 
 **Know what is in stock, where it is stored, and what moved.**
+
+![Next.js 16](https://img.shields.io/badge/Next.js-16-111827?style=flat&logo=nextdotjs&logoColor=white)
+![React 19](https://img.shields.io/badge/React-19-149ECA?style=flat&logo=react&logoColor=white)
+![TypeScript 5](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat&logo=typescript&logoColor=white)
+![Supabase Backend](https://img.shields.io/badge/Supabase-Backend-208B5C?style=flat&logo=supabase&logoColor=white)
+
+</div>
+
+---
 
 Invento is a warehouse inventory app built with Next.js and Supabase. Manage products, categories, storage locations, and stock movements from a responsive dashboard with an Indonesian interface.
 
